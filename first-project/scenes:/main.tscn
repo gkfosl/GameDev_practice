@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3 uid="uid://xe50a87pn1tr"]
+
+[ext_resource type="Script" uid="uid://iknvhyv6wknw" path="res://scenes:/Dog.cs" id="1_vkovg"]
+[ext_resource type="Texture2D" uid="uid://cqn4vssk03kwc" path="res://assets:/sprite/player/frames/run_01.png" id="2_ok0d4"]
+[ext_resource type="Texture2D" uid="uid://d2dcidtsl27dd" path="res://assets:/sprite/player/frames/run_02.png" id="3_j0sa8"]
+[ext_resource type="Texture2D" uid="uid://dkuikee12sl64" path="res://assets:/sprite/player/frames/run_03.png" id="4_5jugk"]
+[ext_resource type="Texture2D" uid="uid://h1trljruy3ww" path="res://assets:/sprite/player/frames/run_04.png" id="5_ylt61"]
+[ext_resource type="Texture2D" uid="uid://cgxw5ah8jgall" path="res://assets:/sprite/player/frames/run_05.png" id="6_vlwds"]
+[ext_resource type="Texture2D" uid="uid://b7bi6gyx13yxh" path="res://assets:/sprite/player/frames/run_06.png" id="7_yjo4y"]
+[ext_resource type="Texture2D" uid="uid://dwoooqks7yxw6" path="res://assets:/sprite/player/frames/run_07.png" id="8_06bq4"]
+[ext_resource type="Texture2D" uid="uid://dwdymwfam7tr6" path="res://assets:/sprite/player/frames/run_08.png" id="9_2doab"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_64eig"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ok0d4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j0sa8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5jugk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ylt61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vlwds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yjo4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_06bq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2doab")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dv3fl"]
+size = Vector2(85, 70)
+
+[node name="main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1, 2)
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+
+[node name="dog" type="CharacterBody2D" parent="."]
+position = Vector2(2, 2)
+script = ExtResource("1_vkovg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="dog"]
+position = Vector2(-1, -1)
+sprite_frames = SubResource("SpriteFrames_64eig")
+animation = &"run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dog"]
+position = Vector2(-1.5, 8)
+shape = SubResource("RectangleShape2D_dv3fl")
