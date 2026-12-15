@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwdymwfam7tr6"
-path="res://.godot/imported/run_08.png-e99ccb23e9444f2e80f52d40e93e6be4.ctex"
+uid="uid://cqn4vssk03kwc"
+path="res://.godot/imported/run_01.png-5f2f9bac75e4e8b1ebed312e67f7128e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets:/sprite/player/frames/run_08.png"
-dest_files=["res://.godot/imported/run_08.png-e99ccb23e9444f2e80f52d40e93e6be4.ctex"]
+source_file="res://assets/sprite/player/frames/run_01.png"
+dest_files=["res://.godot/imported/run_01.png-5f2f9bac75e4e8b1ebed312e67f7128e.ctex"]
 
 [params]
 
