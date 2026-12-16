@@ -55,20 +55,24 @@ size = Vector2(85, 70)
 
 [node name="main" type="Node2D"]
 
-[node name="Dog" type="Area2D" parent="."]
+[node name="Player" type="Area2D" parent="."]
 position = Vector2(2, 2)
 script = ExtResource("1_85g3d")
 
-[node name="Camera2D" type="Camera2D" parent="Dog"]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-1, 0)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dog"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 position = Vector2(-1, -1)
 sprite_frames = SubResource("SpriteFrames_64eig")
 animation = &"run"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Dog"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 position = Vector2(-1.5, 8)
 shape = SubResource("RectangleShape2D_dv3fl")
+
+[node name="StaticBody2D" type="TileMapLayer" parent="."]
+
+[connection signal="body_shape_entered" from="Player" to="Player" method="_on_body_shape_entered"]
