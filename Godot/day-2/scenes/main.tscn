@@ -1,78 +1,30 @@
-[gd_scene load_steps=12 format=3 uid="uid://xe50a87pn1tr"]
+[gd_scene load_steps=5 format=3 uid="uid://xe50a87pn1tr"]
 
-[ext_resource type="Script" uid="uid://iknvhyv6wknw" path="res://scenes/Dog.cs" id="1_85g3d"]
-[ext_resource type="Texture2D" uid="uid://d2dcidtsl27dd" path="res://assets/sprite/player/frames/run_02.png" id="2_choun"]
-[ext_resource type="Texture2D" uid="uid://cqn4vssk03kwc" path="res://assets/sprite/player/frames/run_01.png" id="3_ya4ey"]
-[ext_resource type="Texture2D" uid="uid://dkuikee12sl64" path="res://assets/sprite/player/frames/run_03.png" id="4_eb6dy"]
-[ext_resource type="Texture2D" uid="uid://h1trljruy3ww" path="res://assets/sprite/player/frames/run_04.png" id="5_trceg"]
-[ext_resource type="Texture2D" uid="uid://cgxw5ah8jgall" path="res://assets/sprite/player/frames/run_05.png" id="6_a8y0u"]
-[ext_resource type="Texture2D" uid="uid://b7bi6gyx13yxh" path="res://assets/sprite/player/frames/run_06.png" id="7_jkv2x"]
-[ext_resource type="Texture2D" uid="uid://dwoooqks7yxw6" path="res://assets/sprite/player/frames/run_07.png" id="8_jbj1t"]
-[ext_resource type="Texture2D" uid="uid://dwdymwfam7tr6" path="res://assets/sprite/player/frames/run_08.png" id="9_muem4"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_64eig"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_choun")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_ya4ey")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_choun")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_eb6dy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_trceg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_a8y0u")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_jkv2x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_jbj1t")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_muem4")
-}],
-"loop": true,
-"name": &"run",
-"speed": 10.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dv3fl"]
-size = Vector2(85, 70)
+[ext_resource type="Script" uid="uid://b545osdcf5ug1" path="res://scripts/Main.cs" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://0ls8cicnmphb" path="res://scenes/player.tscn" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dm5r2dg0t2bix" path="res://assets/background/Пиксельное травяное поле с цветами.png" id="2_tbgi4"]
+[ext_resource type="Script" uid="uid://b505a7xgaxd5w" path="res://scripts/Player.cs" id="3_sugp2"]
 
 [node name="main" type="Node2D"]
+script = ExtResource("1_jyhfs")
 
-[node name="Player" type="Area2D" parent="."]
-position = Vector2(2, 2)
-script = ExtResource("1_85g3d")
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
-position = Vector2(-1, 0)
-zoom = Vector2(2, 2)
-position_smoothing_enabled = true
+[node name="TextureRect" type="TextureRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -9.0
+offset_right = -8.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tbgi4")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
-position = Vector2(-1, -1)
-sprite_frames = SubResource("SpriteFrames_64eig")
-animation = &"run"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
-position = Vector2(-1.5, 8)
-shape = SubResource("RectangleShape2D_dv3fl")
-
-[node name="StaticBody2D" type="TileMapLayer" parent="."]
-
-[connection signal="body_shape_entered" from="Player" to="Player" method="_on_body_shape_entered"]
+[node name="Player" parent="Background" instance=ExtResource("2_jyhfs")]
+position = Vector2(206, 521)
+script = ExtResource("3_sugp2")

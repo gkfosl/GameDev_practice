@@ -1,3 +1,57 @@
-[gd_scene format=3 uid="uid://bh0mg8fc250ww"]
+[gd_scene load_steps=11 format=3 uid="uid://bh0mg8fc250ww"]
 
-[node name="Coin" type="Node2D"]
+[ext_resource type="Texture2D" uid="uid://ds2xssx315431" path="res://assets/sprite/coin_frames/frame_01.png" id="1_jig8b"]
+[ext_resource type="Script" uid="uid://yhnhns3nynrd" path="res://scripts/Coin.cs" id="1_xmuha"]
+[ext_resource type="Texture2D" uid="uid://bis670mu0m4c0" path="res://assets/sprite/coin_frames/frame_02.png" id="2_xmuha"]
+[ext_resource type="Texture2D" uid="uid://bonlqvb5qmohh" path="res://assets/sprite/coin_frames/frame_03.png" id="3_kfxoj"]
+[ext_resource type="Texture2D" uid="uid://e2kq1whenl3k" path="res://assets/sprite/coin_frames/frame_04.png" id="4_jsmju"]
+[ext_resource type="Texture2D" uid="uid://jfo6pevn1l3" path="res://assets/sprite/coin_frames/frame_05.png" id="5_s0mny"]
+[ext_resource type="Texture2D" uid="uid://h2burmhqpxm4" path="res://assets/sprite/coin_frames/frame_06.png" id="6_7cc30"]
+[ext_resource type="Texture2D" uid="uid://dhf14bgeu2apf" path="res://assets/sprite/coin_frames/frame_07.png" id="7_rojmm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ls27i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jig8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xmuha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kfxoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jsmju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_s0mny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7cc30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rojmm")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ssuvv"]
+radius = 15.0
+
+[node name="Coin" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_xmuha")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2.3841858e-07, -4.7683716e-07)
+scale = Vector2(0.3920454, 0.3015464)
+sprite_frames = SubResource("SpriteFrames_ls27i")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ssuvv")

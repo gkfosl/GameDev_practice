@@ -1,97 +1,69 @@
+
 using Godot;
 
-public partial class Main : Node
+public partial class Main : Node2D
 {
-	private PackedScene _enemyScene;
-	private PackedScene _coinScene;
-
 	private Player _player;
-	private Hud _hud;
-	private BulletPool _bulletPool;
-	private Timer _scoreTimer;
-	private Timer _enemyTimer;
-	private Timer _coinTimer;
-
-	private GameState _state = GameState.Menu;
-	private double _shootCooldown;
-	private readonly RandomNumberGenerator _rng = new();
+	private Enemy _dog;
+	private Coin _coin;
 
 	public override void _Ready()
 	{
-		_enemyScene = GD.Load<PackedScene>("res://scenes/enemy.tscn");
-		_coinScene  = GD.Load<PackedScene>("res://scenes/coin.tscn");
+		_player = GetNode<Player>("Background/Player");
 
-		_player     = GetNode<Player>("Player");
-		_hud        = GetNode<Hud>("HUD");
-		_bulletPool = GetNode<BulletPool>("BulletPool");
-		_scoreTimer = GetNode<Timer>("ScoreTimer");
-		_enemyTimer = GetNode<Timer>("EnemyTimer");
-		_coinTimer  = GetNode<Timer>("CoinTimer");
+		Vector2 screen = GetViewport().GetVisibleRect().Size;
 
-		_scoreTimer.WaitTime = 1.0;
-		_enemyTimer.WaitTime = 0.8;
-		_coinTimer.WaitTime  = 2.0;
-		_rng.Randomize();
+		// Кот появляется на земле
+		_player.Start(new Vector2(
+			screen.X * 0.5f,
+			screen.Y * 0.75f
+		));
 
-		_player.Hit         += OnPlayerHit;
-		_hud.StartPressed   += NewGame;
-		_scoreTimer.Timeout += () => _hud.AddScore(1);
-		_enemyTimer.Timeout += SpawnEnemy;
-		_coinTimer.Timeout  += SpawnCoin;
+		// Создаём собаку
+		PackedScene dogScene =
+			GD.Load<PackedScene>("res://scenes/Enemy.tscn");
 
-		SetState(GameState.Menu);
-	}
-
-	public override void _Process(double delta)
-	{
-		if (_state != GameState.Playing) return;
-
-		_shootCooldown -= delta;
-		if (Input.IsActionPressed("shoot") && _shootCooldown <= 0)
+		if (dogScene == null)
 		{
-			_bulletPool.Get(_player.Position + new Vector2(0, -30), Vector2.Up);
-			_shootCooldown = 0.25;
+			GD.PrintErr("Не найдена Enemy.tscn");
+			return;
 		}
+
+		_dog = dogScene.Instantiate<Enemy>();
+		AddChild(_dog);
+
+		// Собака появляется рядом с котом
+	_dog.GlobalPosition =
+	_player.GlobalPosition + new Vector2(-220, 0);
+
+		_dog.SetTarget(_player);
+
+		// Создаём монету
+		PackedScene coinScene =
+			GD.Load<PackedScene>("res://scenes/coin.tscn");
+
+		if (coinScene == null)
+		{
+			GD.PrintErr("Не найдена coin.tscn");
+			return;
+		}
+
+		_coin = coinScene.Instantiate<Coin>();
+		AddChild(_coin);
+
+		_coin.GlobalPosition = new Vector2(
+			screen.X * 0.75f,
+			screen.Y * 0.5f
+		);
+
+		_coin.Collected += OnCoinCollected;
 	}
 
-	private void NewGame()
+	private void OnCoinCollected(int value)
 	{
-		GetTree().CallGroup("enemies", Node.MethodName.QueueFree);
-		GetTree().CallGroup("coins",   Node.MethodName.QueueFree);
+		GD.Print("Монета собрана!");
 
-		SetState(GameState.Playing);
-		_player.Start(new Vector2(240, 450));
-		_scoreTimer.Start();
-		_enemyTimer.Start();
-		_coinTimer.Start();
-	}
-
-	private void OnPlayerHit()
-	{
-		_scoreTimer.Stop();
-		_enemyTimer.Stop();
-		_coinTimer.Stop();
-		SetState(GameState.GameOver);
-	}
-
-	private void SetState(GameState s)
-	{
-		_state = s;
-		_hud.SetState(s);
-	}
-
-	private void SpawnEnemy()
-	{
-		var enemy = _enemyScene.Instantiate<Enemy>();
-		enemy.Position = new Vector2(_rng.RandfRange(30, 450), -50);
-		AddChild(enemy);
-	}
-
-	private void SpawnCoin()
-	{
-		var coin = _coinScene.Instantiate<Coin>();
-		coin.Position = new Vector2(_rng.RandfRange(40, 440), _rng.RandfRange(120, 650));
-		coin.Collected += _hud.AddScore;
-		AddChild(coin);
+		if (_dog != null && IsInstanceValid(_dog))
+			_dog.StopAndSit();
 	}
 }
