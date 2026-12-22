@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgwjsd0hfdjyw"]
+
+[ext_resource type="Texture2D" uid="uid://cho0gbeu4tnwb" path="res://assets/backgrounds/01_start_blue_chamber.png" id="1_rvslj"]
+[ext_resource type="PackedScene" uid="uid://dk7xegcmmdv54" path="res://scenes/Player.tscn" id="2_rvslj"]
+[ext_resource type="Script" uid="uid://s3ct5fucm0pm" path="res://scenes/RoomCollision.cs" id="3_0bbpv"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(450, 450)
+scale = Vector2(2, 2)
+texture = ExtResource("1_rvslj")
+
+[node name="Player" parent="." instance=ExtResource("2_rvslj")]
+position = Vector2(589, 393)
+motion_mode = 1
+
+[node name="RoomCollision" type="StaticBody2D" parent="."]
+script = ExtResource("3_0bbpv")

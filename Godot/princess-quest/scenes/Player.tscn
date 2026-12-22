@@ -1,0 +1,133 @@
+[gd_scene load_steps=28 format=3 uid="uid://dk7xegcmmdv54"]
+
+[ext_resource type="Texture2D" uid="uid://c1uo4jg1f0ngd" path="res://assets/characters/03_death/frame_01.png" id="1_p07f3"]
+[ext_resource type="Script" uid="uid://dd1tf3tteslsa" path="res://scripts/Player.cs" id="1_viqgg"]
+[ext_resource type="Texture2D" uid="uid://dg7gt40owsoi6" path="res://assets/characters/03_death/frame_02.png" id="2_viqgg"]
+[ext_resource type="Texture2D" uid="uid://d2tdom7polpkc" path="res://assets/characters/03_death/frame_03.png" id="3_fgkxt"]
+[ext_resource type="Texture2D" uid="uid://pb6tce5uce4r" path="res://assets/characters/03_death/frame_04.png" id="4_xsi7p"]
+[ext_resource type="Texture2D" uid="uid://bhg26m8lwejca" path="res://assets/characters/03_death/frame_05.png" id="5_1jpwa"]
+[ext_resource type="Texture2D" uid="uid://crp43iwq7hs1p" path="res://assets/characters/03_death/frame_06.png" id="6_pfeki"]
+[ext_resource type="Texture2D" uid="uid://c310cn4kie44r" path="res://assets/characters/03_death/frame_07.png" id="7_axnmu"]
+[ext_resource type="Texture2D" uid="uid://captjebd8lpbu" path="res://assets/characters/03_death/frame_08.png" id="8_fvsjc"]
+[ext_resource type="Texture2D" uid="uid://bk7w21kjek4gd" path="res://assets/characters/02_sword_attack/frame_01.png" id="9_hxdpb"]
+[ext_resource type="Texture2D" uid="uid://1bekqt8vu8u6" path="res://assets/characters/02_sword_attack/frame_02.png" id="10_agngo"]
+[ext_resource type="Texture2D" uid="uid://0gc8x7cb363g" path="res://assets/characters/02_sword_attack/frame_03.png" id="11_qrixf"]
+[ext_resource type="Texture2D" uid="uid://cyobr6qrlffth" path="res://assets/characters/02_sword_attack/frame_04.png" id="12_qmt83"]
+[ext_resource type="Texture2D" uid="uid://0yohsobvm068" path="res://assets/characters/02_sword_attack/frame_05.png" id="13_m4as6"]
+[ext_resource type="Texture2D" uid="uid://cmvj33rerk4dg" path="res://assets/characters/02_sword_attack/frame_06.png" id="14_b1r6t"]
+[ext_resource type="Texture2D" uid="uid://c7p7udabwjrcy" path="res://assets/characters/02_sword_attack/frame_07.png" id="15_c0asu"]
+[ext_resource type="Texture2D" uid="uid://coqvetwosh54j" path="res://assets/characters/02_sword_attack/frame_08.png" id="16_fq1a3"]
+[ext_resource type="Texture2D" uid="uid://c6vcusdam11fs" path="res://assets/characters/01_walk_lantern/frame_01.png" id="17_gu4mg"]
+[ext_resource type="Texture2D" uid="uid://b841blmvqg440" path="res://assets/characters/01_walk_lantern/frame_02.png" id="18_tk6la"]
+[ext_resource type="Texture2D" uid="uid://g14vh0jt7lud" path="res://assets/characters/01_walk_lantern/frame_03.png" id="19_yrxk4"]
+[ext_resource type="Texture2D" uid="uid://bycy0347od14l" path="res://assets/characters/01_walk_lantern/frame_04.png" id="20_eg1p0"]
+[ext_resource type="Texture2D" uid="uid://bcrfkonqi6jck" path="res://assets/characters/01_walk_lantern/frame_05.png" id="21_x2u8p"]
+[ext_resource type="Texture2D" uid="uid://bylgvu2mmtdm3" path="res://assets/characters/01_walk_lantern/frame_06.png" id="22_qv10x"]
+[ext_resource type="Texture2D" uid="uid://ri6f550rf8hp" path="res://assets/characters/01_walk_lantern/frame_07.png" id="23_qdxpi"]
+[ext_resource type="Texture2D" uid="uid://gy0cl3ij45ss" path="res://assets/characters/01_walk_lantern/frame_08.png" id="24_7b437"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8nyu3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p07f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_viqgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fgkxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xsi7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1jpwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pfeki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_axnmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fvsjc")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_hxdpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_agngo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qrixf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qmt83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_m4as6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_b1r6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_c0asu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_fq1a3")
+}],
+"loop": false,
+"name": &"sword_attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_gu4mg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_tk6la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_yrxk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_eg1p0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_x2u8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_qv10x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_qdxpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_7b437")
+}],
+"loop": true,
+"name": &"walk_lantern",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fgkxt"]
+size = Vector2(12, 16)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_viqgg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_8nyu3")
+animation = &"death"
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fgkxt")
