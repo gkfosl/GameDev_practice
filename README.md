@@ -23,7 +23,7 @@
 Статус: учебные версии сданы и дорабатываются
 
 ## Играть без установки дополнительных приложений
-Эти игры запускаются без сред разработки, Godot и Java. Архивы лежат в [релизе v0.1.0](https://github.com/gkfosl/GameDev_practice/releases/tag/v0.1.0).
+Эти игры запускаются без сред разработки, Godot и Java. Архивы лежат в [релизе v0.1.1](https://github.com/gkfosl/GameDev_practice/releases/tag/v0.1.1).
 
 | Игра | Windows (x64) | macOS |
 |---|---|---|
