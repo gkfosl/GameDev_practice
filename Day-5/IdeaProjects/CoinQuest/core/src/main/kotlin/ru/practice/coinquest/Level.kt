@@ -1,5 +1,7 @@
 package ru.practice.coinquest
 
+import com.badlogic.gdx.utils.Disposable
+
 import com.badlogic.gdx.graphics.OrthographicCamera
 import com.badlogic.gdx.graphics.g2d.Sprite
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
