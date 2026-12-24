@@ -1,0 +1,13 @@
+.godot/
+.gradle/
+build/
+out/
+.idea/
+*.iml
+local.properties
+bin/
+obj/
+*.rbxl.lock
+*.rbxlx.lock
+.DS_Store
+Thumbs.db
