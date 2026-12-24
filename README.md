@@ -21,3 +21,17 @@
 - Roblox: открыть файл места в Roblox Studio и нажать Play.
 
 Статус: учебные версии сданы и дорабатываются
+
+## Играть без установки дополнительных приложений
+Эти игры запускаются без сред разработки, Godot и Java. Архивы лежат в [релизе v0.1.0](https://github.com/gkfosl/GameDev_practice/releases/tag/v0.1.0).
+
+| Игра | Windows (x64) | macOS |
+|---|---|---|
+| Day-1 | Day-1-windows.zip | Day-1-macOS.zip |
+| day-2 | day-2-windows.zip | day-2-macOS.zip |
+| Princess Quest | princess-quest-windows.zip | princess-quest-macOS.zip |
+| CoinQuest | CoinQuest-winX64.zip | CoinQuest-macM1.zip (Apple Silicon), CoinQuest-macX64.zip (Intel) |
+
+Распакуйте архив целиком и запустите приложение. Если macOS блокирует запуск: Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».
+
+Проектам из папки Roblox нужен Roblox, без него они не запускаются.
