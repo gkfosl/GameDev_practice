@@ -1,46 +1,36 @@
-
 using Godot;
+using System;
 
 public partial class Player : CharacterBody2D
 {
-	[Export] public float Speed = 100.0f;
+	[Export] public float Speed = 100f;
 
 	private AnimatedSprite2D sprite;
 
-	private bool isAttacking = false;
-	private bool isDead = false;
-	private bool attackWasPressed = false;
-	private bool deathWasPressed = false;
+	public bool IsDead { get; private set; }
+	public bool IsAttacking { get; private set; }
 
+	public event Action AttackStarted;
+	public event Action DiedAnimationFinished;
+
+	private bool attackWasPressed;
 	private Vector2 lastDirection = Vector2.Down;
 
 	public override void _Ready()
 	{
 		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-
 		sprite.AnimationFinished += OnAnimationFinished;
-
 		PlayAnimation("walk_lantern");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (isDead)
+		if (IsDead)
 			return;
-
-		if (Input.IsKeyPressed(Key.K) && !deathWasPressed)
-		{
-			deathWasPressed = true;
-			Die();
-			return;
-		}
-
-		if (!Input.IsKeyPressed(Key.K))
-			deathWasPressed = false;
 
 		bool attackPressed = Input.IsKeyPressed(Key.Space);
 
-		if (attackPressed && !attackWasPressed && !isAttacking)
+		if (attackPressed && !attackWasPressed && !IsAttacking)
 		{
 			attackWasPressed = true;
 			Attack();
@@ -49,7 +39,7 @@ public partial class Player : CharacterBody2D
 		if (!attackPressed)
 			attackWasPressed = false;
 
-		if (isAttacking)
+		if (IsAttacking)
 		{
 			Velocity = Vector2.Zero;
 			MoveAndSlide();
@@ -86,7 +76,7 @@ public partial class Player : CharacterBody2D
 
 			PlayAnimation("walk_lantern");
 		}
-		else
+		else if (sprite.Animation == "walk_lantern")
 		{
 			sprite.Stop();
 		}
@@ -94,26 +84,37 @@ public partial class Player : CharacterBody2D
 
 	private void Attack()
 	{
-		isAttacking = true;
+		IsAttacking = true;
 		Velocity = Vector2.Zero;
+
 		PlayAnimation("sword_attack", false);
+		AttackStarted?.Invoke();
 	}
 
-	private void Die()
+	public void Die()
 	{
-		isDead = true;
+		if (IsDead)
+			return;
+
+		IsDead = true;
+		IsAttacking = false;
 		Velocity = Vector2.Zero;
+
+		sprite.Stop();
 		PlayAnimation("death", false);
 	}
 
 	private void OnAnimationFinished()
 	{
-		if (isDead)
-			return;
-
-		if (isAttacking)
+		if (IsDead)
 		{
-			isAttacking = false;
+			DiedAnimationFinished?.Invoke();
+			return;
+		}
+
+		if (IsAttacking)
+		{
+			IsAttacking = false;
 			PlayAnimation("walk_lantern");
 		}
 	}
@@ -124,7 +125,10 @@ public partial class Player : CharacterBody2D
 			return;
 
 		if (!sprite.SpriteFrames.HasAnimation(animationName))
+		{
+			GD.PushWarning("Не найдена анимация: " + animationName);
 			return;
+		}
 
 		sprite.Play(animationName);
 	}
