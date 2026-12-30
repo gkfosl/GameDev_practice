@@ -2,7 +2,7 @@
 
 Небольшой интерактивный прототип, в котором игрок меняет цвет светящегося блока нажатием клавиши E. Проект демонстрирует взаимодействие клиента и сервера через RemoteEvent.
 
-![Скриншот игры](screenshot/Day-6.png)
+![Скриншот игры](https://github.com/gkfosl/GameDev_practice/blob/main/screenshot/Day-6.png)
 
 ## Как запустить
 1. Открыть `Day-6.rbxl` в Roblox Studio.

@@ -2,7 +2,8 @@
 
 Игровой прототип, в котором игрок собирает монеты, избегает NPC и может приобрести способность рывка. Проект включает HUD и сохранение части игрового прогресса.
 
-![Скриншот игры](screenshot/Day-7.png)
+![Скриншот игры](https://github.com/gkfosl/GameDev_practice/blob/main/screenshot/Day-7.png)
+
 
 ## Как запустить
 1. Открыть `Place1.rbxl` в Roblox Studio.

@@ -2,7 +2,7 @@
 
 2D-приключение, в котором игрок исследует шесть комнат, зажигает факелы и сражается с монстрами. Чтобы перейти дальше, необходимо зажечь все факелы в текущей комнате.
 
-![Скриншот игры](screenshot/Princess_Quest.png)
+![Скриншот игры](https://github.com/gkfosl/GameDev_practice/blob/main/screenshot/Princess_Quest.png)
 
 ## Как запустить
 1. Открыть папку `Godot/princess-quest` в Godot Engine.

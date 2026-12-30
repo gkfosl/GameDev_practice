@@ -2,7 +2,7 @@
 
 Учебный прототип управления персонажем в 2D-сцене. В проекте представлены движение персонажа, анимация ходьбы и обработка столкновений.
 
-![Скриншот игры](screenshot/Day-1.png)
+![Скриншот игры](https://github.com/gkfosl/GameDev_practice/blob/main/screenshot/Day-1.png)
 
 ## Как запустить
 1. Открыть папку `Godot/Day-1` в Godot Engine.

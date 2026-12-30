@@ -2,7 +2,7 @@
 
 2D-платформер, в котором игрок исследует уровень, собирает монеты и избегает врага. Для победы нужно собрать все монеты, а для поражения — потерять всё здоровье.
 
-![Скриншот игры](screenshot/CoinQuest.png)
+![Скриншот игры]!(https://github.com/gkfosl/GameDev_practice/blob/main/screenshot/CoinQuest.png)
 
 ## Как запустить
 1. Открыть проект `CoinQuest` в IntelliJ IDEA или другой IDE с поддержкой Gradle.
